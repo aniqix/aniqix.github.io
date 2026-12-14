@@ -7,34 +7,32 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <canvas id="bg" aria-hidden="true"></canvas>
 
   <header class="nav">
-    <a href="index.html" class="nav__logo">anik<span class="accent">@</span>portfolio</a>
-    <button class="nav__toggle" aria-label="Open menu" aria-expanded="false">
-      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-    </button>
+    <a href="index.html" class="nav__logo">anik<span class="accent">@</span>portfolio<span class="caret">_</span></a>
+    <button class="nav__toggle" aria-label="Open menu" aria-expanded="false">☰</button>
     <nav class="nav__links">
-      <a href="index.html#about">About</a>
-      <a href="index.html#work">Work</a>
-      <a href="index.html#explore" class="active">Notes</a>
-      <a href="index.html#journey">Journey</a>
-      <a href="index.html#connect">Contact</a>
+      <a href="index.html#about">./about</a>
+      <a href="index.html#work">./work</a>
+      <a href="index.html#explore" class="active">./explore</a>
+      <a href="index.html#journey">./journey</a>
+      <a href="index.html#connect">./connect</a>
     </nav>
   </header>
 
   <main class="article">
-    <a href="index.html#explore" class="article__back"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7M19 12H5"/></svg>All notes</a>
+    <a href="index.html#explore" class="article__back">← cd ../explore</a>
     <p class="article__meta" id="meta"></p>
-    <article class="prose" id="content"><p class="muted">Loading</p></article>
+    <article class="prose" id="content"><p class="muted">loading…</p></article>
   </main>
 
   <footer class="footer">
-    <p>Built by Anik Das with plain HTML, CSS and JS · <span id="year"></span></p>
+    <p><span class="accent">$</span> echo "built by Anik Das with plain HTML, CSS and JS" · <span id="year"></span></p>
   </footer>
 
   <script src="js/main.js"></script>
@@ -52,7 +50,7 @@
         const info = list.find(p => p.slug === slug);
         if (info) {
           document.title = `${info.title} — Anik Das`;
-          document.getElementById("meta").textContent = `${info.date}${info.tags ? " · " + info.tags.join(", ") : ""}`;
+          document.getElementById("meta").textContent = `${info.date}${info.tags ? " · " + info.tags.map(t => "#" + t).join(" ") : ""}`;
         }
         content.innerHTML = marked.parse(md);
       } catch {

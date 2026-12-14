@@ -8,23 +8,21 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <canvas id="bg" aria-hidden="true"></canvas>
 
   <header class="nav">
-    <a href="#home" class="nav__logo">anik<span class="accent">@</span>portfolio</a>
-    <button class="nav__toggle" aria-label="Open menu" aria-expanded="false">
-      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-    </button>
+    <a href="#home" class="nav__logo">anik<span class="accent">@</span>portfolio<span class="caret">_</span></a>
+    <button class="nav__toggle" aria-label="Open menu" aria-expanded="false">☰</button>
     <nav class="nav__links">
-      <a href="#about">About</a>
-      <a href="#work">Work</a>
-      <a href="#explore">Notes</a>
-      <a href="#journey">Journey</a>
-      <a href="#connect">Contact</a>
+      <a href="#about">./about</a>
+      <a href="#work">./work</a>
+      <a href="#explore">./explore</a>
+      <a href="#journey">./journey</a>
+      <a href="#connect">./connect</a>
     </nav>
   </header>
 
@@ -32,61 +30,62 @@
     <!-- HOME -->
     <section id="home" class="hero">
       <div class="hero__text">
-        <h1 class="hero__name">Anik Das</h1>
-        <p class="hero__role">EEE student at the University of Dhaka</p>
+        <p class="prompt"><span class="accent">~</span> $ whoami</p>
+        <h1 class="hero__name glitch" data-text="Anik Das">Anik Das</h1>
+        <p class="hero__role"><span id="typed"></span><span class="cursor">▋</span></p>
         <!-- TODO: replace with your own one-liner when you have it -->
-        <p class="hero__tagline">Studying electrical engineering, building software on the side, and writing down everything I learn along the way</p>
+        <p class="hero__tagline">Studying electrical engineering, building software on the side, and writing down everything I learn along the way.</p>
         <div class="hero__cta">
-          <a href="#work" class="btn btn--primary">View work</a>
-          <a href="#explore" class="btn">Read notes</a>
+          <a href="#work" class="btn btn--primary">view work</a>
+          <a href="#explore" class="btn">read notes</a>
         </div>
       </div>
       <div class="hero__terminal terminal" id="terminal">
-        <div class="terminal__bar"><span></span><span></span><span></span><em>guest@anik — type help</em></div>
+        <div class="terminal__bar"><span></span><span></span><span></span><em>interactive shell — try “help”</em></div>
         <div class="terminal__body" id="termOut"></div>
         <form class="terminal__input" id="termForm" autocomplete="off">
-          <label for="termIn">guest@anik:~$</label>
+          <label for="termIn" class="accent">guest@anik:~$</label>
           <input id="termIn" type="text" spellcheck="false" aria-label="Terminal command">
         </form>
       </div>
     </section>
 
     <!-- ABOUT -->
-    <section id="about" class="section">
-      <h2 class="section__title"><span class="ref">U1</span>About</h2>
+    <section id="about" class="section reveal">
+      <h2 class="section__title"><span class="accent">01.</span> about</h2>
       <div class="about">
         <div class="about__photo">
           <!-- Replace assets/avatar.svg with your photo, e.g. assets/photo.jpg -->
-          <img src="assets/avatar.svg" alt="Photo of Anik Das" width="240" height="240">
+          <img src="assets/avatar.svg" alt="Photo of Anik Das" width="280" height="280">
         </div>
         <div class="about__text">
           <p class="lead">Hi, I'm Anik. I study Electrical and Electronic Engineering at the University of Dhaka, and I'm working my way into software development, one project at a time.</p>
           <details class="story">
-            <summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>Read the full story</summary>
+            <summary>cat full_story.md</summary>
             <!-- DRAFT: rewrite this in your own words -->
             <p>I've always liked understanding how things work, which is what pulled me toward EEE. Along the way I found that I enjoy building things on a screen just as much as on a circuit board.</p>
             <p>My first real taste of that was <strong>Srabon Syndicate</strong>, a 2D platformer my team of five built in Godot for our CSE lab. I drew the characters, animated them frame by frame and wrote the GDScript that made them move. Seeing something I drew actually run and jump was the moment I knew I wanted to do more of this.</p>
             <p>Outside class I've been a home tutor for over a year, teaching Physics, Chemistry and Mathematics. Teaching taught me that the best way to really learn something is to explain it simply, and that's what this site is for: I write notes on what I'm learning, in public, so they might help someone else too.</p>
             <p>Right now I'm looking for an internship focused on software development.</p>
           </details>
-          <h3 class="sub">Skills</h3>
-          <dl class="skills">
-            <dt>Programming</dt><dd>C, Python, HTML, GDScript</dd>
-            <dt>Tools</dt><dd>Git, Godot, LaTeX (learning)</dd>
-            <dt>EEE</dt><dd>PSpice</dd>
-            <dt>Design</dt><dd>Canva, Photoshop</dd>
-            <dt>Languages</dt><dd>Bengali, English</dd>
-          </dl>
+          <h3 class="sub">skills.json</h3>
+          <pre class="code"><code>{
+  <span class="k">"programming"</span>: [<span class="s">"C"</span>, <span class="s">"Python"</span>, <span class="s">"HTML"</span>, <span class="s">"GDScript"</span>],
+  <span class="k">"tools"</span>:       [<span class="s">"Git"</span>, <span class="s">"Godot"</span>, <span class="s">"LaTeX (learning)"</span>],
+  <span class="k">"eee"</span>:         [<span class="s">"PSpice"</span>],
+  <span class="k">"design"</span>:      [<span class="s">"Canva"</span>, <span class="s">"Photoshop"</span>],
+  <span class="k">"languages"</span>:   [<span class="s">"Bengali"</span>, <span class="s">"English"</span>]
+}</code></pre>
         </div>
       </div>
     </section>
 
     <!-- WORK -->
-    <section id="work" class="section">
-      <h2 class="section__title"><span class="ref">U2</span>Work</h2>
+    <section id="work" class="section reveal">
+      <h2 class="section__title"><span class="accent">02.</span> work</h2>
       <div class="cards">
-        <article class="card card--main">
-          <span class="card__tag">Group project · team of 5</span>
+        <article class="card tilt">
+          <div class="card__head"><span class="card__icon">▶</span><span class="card__tag">group project · team of 5</span></div>
           <h3>Srabon Syndicate</h3>
           <p>A 2D platformer where you race to catch a late university bus, across 3 playable levels. Built for the CSE lab.</p>
           <ul class="card__list">
@@ -95,62 +94,64 @@
             <li>GDScript for game logic, animation timing and delays</li>
             <li>Git for version control across a 5-person team</li>
           </ul>
-          <p class="stack">Godot · GDScript · Git</p>
+          <div class="chips"><span>Godot</span><span>GDScript</span><span>Git</span></div>
         </article>
-        <article class="card">
-          <span class="card__tag">Personal project</span>
+        <article class="card tilt">
+          <div class="card__head"><span class="card__icon">◷</span><span class="card__tag">personal project</span></div>
           <h3>Pomodoro Timer</h3>
           <p>A web-based focus timer with three presets: Pomodoro, short break and long break.</p>
-          <p class="stack">HTML · JavaScript</p>
-          <!-- Add a link when it's on GitHub: <a class="card__link" href="https://github.com/aniqix/REPO">Source</a> -->
+          <div class="chips"><span>HTML</span><span>JavaScript</span></div>
+          <!-- Add a link when it's on GitHub: <a class="card__link" href="https://github.com/aniqix/REPO">source →</a> -->
         </article>
-        <article class="card">
-          <span class="card__tag">Jul 2025 – present</span>
+        <article class="card tilt">
+          <div class="card__head"><span class="card__icon">∑</span><span class="card__tag">jul 2025 — present</span></div>
           <h3>Home Tutor</h3>
           <p>Teaching Physics, Chemistry and Mathematics (general and higher) to three SSC-level students, helping them raise their marks.</p>
-          <p class="stack">Teaching · Physics · Math</p>
+          <div class="chips"><span>Teaching</span><span>Physics</span><span>Math</span></div>
         </article>
-        <p class="more">New projects go up on <a href="https://github.com/aniqix" target="_blank" rel="noopener">GitHub</a> as I build them</p>
+        <article class="card card--ghost">
+          <div class="card__head"><span class="card__icon">+</span><span class="card__tag">loading…</span></div>
+          <h3>Next project</h3>
+          <p>Something new is on the way. Follow along on <a href="https://github.com/aniqix" target="_blank" rel="noopener">GitHub</a>.</p>
+        </article>
       </div>
     </section>
 
     <!-- EXPLORE -->
-    <section id="explore" class="section">
-      <h2 class="section__title"><span class="ref">U3</span>Notes</h2>
-      <p class="section__intro">Notes, tutorials and whatever I'm learning right now</p>
-      <div class="posts" id="posts"><p class="muted">Loading notes</p></div>
+    <section id="explore" class="section reveal">
+      <h2 class="section__title"><span class="accent">03.</span> explore</h2>
+      <p class="muted">Notes, tutorials and whatever I'm learning right now.</p>
+      <div class="posts" id="posts"><p class="muted">ls ./posts …</p></div>
     </section>
 
     <!-- JOURNEY -->
-    <section id="journey" class="section">
-      <h2 class="section__title"><span class="ref">U4</span>Journey</h2>
+    <section id="journey" class="section reveal">
+      <h2 class="section__title"><span class="accent">04.</span> journey</h2>
       <ol class="timeline">
-        <li><time>2022</time><div><h3>SSC, GPA 5.00 / 5.00</h3><p>Ideal School and College, Dhaka</p></div></li>
-        <li><time>2024</time><div><h3>HSC, GPA 5.00 / 5.00</h3><p>Sabujbagh Government College, Dhaka</p></div></li>
-        <li><time>Jul 2025</time><div><h3>Started B.Sc. in EEE</h3><p>University of Dhaka, 59th batch</p></div></li>
-        <li><time>Jul 2025</time><div><h3>Started home tutoring</h3><p>Physics, Chemistry and Mathematics for SSC students</p></div></li>
-        <li><time>2025</time><div><h3>CGPA 3.75 after first semester</h3><p>University of Dhaka</p></div></li>
-        <li><time>2026</time><div><h3>Shipped Srabon Syndicate</h3><p>First game, built with a team of five in Godot</p></div></li>
-        <li class="now"><time>Now</time><div><h3>Learning in public</h3><p>Building this site and looking for a software internship</p></div></li>
+        <li><time>2022</time><h3>SSC — GPA 5.00 / 5.00</h3><p>Ideal School and College, Dhaka</p></li>
+        <li><time>2024</time><h3>HSC — GPA 5.00 / 5.00</h3><p>Sabujbagh Government College, Dhaka</p></li>
+        <li><time>Jul 2025</time><h3>Started B.Sc. in EEE</h3><p>University of Dhaka, 59th batch</p></li>
+        <li><time>Jul 2025</time><h3>Started home tutoring</h3><p>Physics, Chemistry and Mathematics for SSC students</p></li>
+        <li><time>2025</time><h3>CGPA 3.75 after first semester</h3><p>University of Dhaka</p></li>
+        <li><time>2026</time><h3>Shipped Srabon Syndicate</h3><p>First game, built with a team of five in Godot</p></li>
+        <li class="now"><time>now</time><h3>Learning in public</h3><p>Building this site and looking for a software internship</p></li>
       </ol>
     </section>
 
     <!-- CONNECT -->
-    <section id="connect" class="section connect">
-      <h2 class="section__title"><span class="ref">U5</span>Contact</h2>
+    <section id="connect" class="section reveal connect">
+      <h2 class="section__title"><span class="accent">05.</span> connect</h2>
       <p class="lead">Want to talk about a project, an internship, or something you're learning too? Say hi.</p>
       <div class="connect__links">
-        <a class="btn btn--primary" href="mailto:anikdas.eee59@gmail.com">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>anikdas.eee59@gmail.com</a>
-        <a class="btn" href="https://github.com/aniqix" target="_blank" rel="noopener">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>github.com/aniqix</a>
-        <!-- <a class="btn" href="https://www.linkedin.com/in/YOUR-NAME" target="_blank" rel="noopener">LinkedIn</a> -->
+        <a class="btn btn--primary" href="mailto:anikdas.eee59@gmail.com">✉ anikdas.eee59@gmail.com</a>
+        <a class="btn" href="https://github.com/aniqix" target="_blank" rel="noopener">⌥ github.com/aniqix</a>
+        <!-- <a class="btn" href="https://www.linkedin.com/in/YOUR-NAME" target="_blank" rel="noopener">in LinkedIn</a> -->
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <p>Built by Anik Das with plain HTML, CSS and JS · <span id="year"></span></p>
+    <p><span class="accent">$</span> echo "built by Anik Das with plain HTML, CSS and JS" · <span id="year"></span></p>
   </footer>
 
   <script src="js/main.js"></script>

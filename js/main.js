@@ -1,4 +1,6 @@
 // ===== Shared bits (also used by article.html) =====
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 document.querySelectorAll("#year").forEach(el => (el.textContent = new Date().getFullYear()));
 
 // Mobile nav toggle
@@ -12,67 +14,100 @@ if (toggle && links) {
   links.addEventListener("click", e => { if (e.target.tagName === "A") links.classList.remove("open"); });
 }
 
-// ===== Background: a faint, still circuit trace =====
+// ===== Background: drifting "circuit" nodes =====
 (function background() {
   const canvas = document.getElementById("bg");
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
+  let w, h, nodes = [];
+  const mouse = { x: -9999, y: -9999 };
 
-  // Seeded random, so the pattern is the same on every visit
-  let seed;
-  const rand = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+  function resize() {
+    w = canvas.width = innerWidth;
+    h = canvas.height = innerHeight;
+    const count = Math.min(70, Math.floor((w * h) / 22000));
+    nodes = Array.from({ length: count }, () => ({
+      x: Math.random() * w, y: Math.random() * h,
+      vx: (Math.random() - 0.5) * 0.3, vy: (Math.random() - 0.5) * 0.3,
+    }));
+  }
+  addEventListener("resize", resize);
+  addEventListener("mousemove", e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+  resize();
 
   function draw() {
-    const dpr = window.devicePixelRatio || 1;
-    const w = innerWidth, h = innerHeight;
-    canvas.width = w * dpr; canvas.height = h * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
-
-    seed = 7;
-    const count = Math.min(60, Math.floor((w * h) / 26000));
-    const nodes = Array.from({ length: count }, () => ({
-      x: Math.round((rand() * w) / 8) * 8,
-      y: Math.round((rand() * h) / 8) * 8,
-    }));
-
-    // Right-angle traces, like a PCB
-    ctx.lineWidth = 1;
-    ctx.strokeStyle = "rgba(238,240,245,0.035)";
+    for (const n of nodes) {
+      if (!reduceMotion) {
+        n.x += n.vx; n.y += n.vy;
+        if (n.x < 0 || n.x > w) n.vx *= -1;
+        if (n.y < 0 || n.y > h) n.vy *= -1;
+      }
+    }
+    // links drawn as right-angle "traces" like a PCB
     for (let i = 0; i < nodes.length; i++) {
       for (let j = i + 1; j < nodes.length; j++) {
         const a = nodes[i], b = nodes[j];
-        if (Math.hypot(a.x - b.x, a.y - b.y) < 150) {
-          ctx.beginPath();
-          ctx.moveTo(a.x + 0.5, a.y + 0.5);
-          ctx.lineTo(b.x + 0.5, a.y + 0.5);
-          ctx.lineTo(b.x + 0.5, b.y + 0.5);
-          ctx.stroke();
+        const d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (d < 140) {
+          ctx.strokeStyle = `rgba(0,255,156,${0.12 * (1 - d / 140)})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
         }
       }
     }
-    // Solder pads
-    ctx.fillStyle = "rgba(95,217,154,0.14)";
-    for (const n of nodes) ctx.fillRect(n.x - 1.5, n.y - 1.5, 3, 3);
+    for (const n of nodes) {
+      const near = Math.hypot(n.x - mouse.x, n.y - mouse.y) < 120;
+      ctx.fillStyle = near ? "rgba(0,255,156,0.9)" : "rgba(0,255,156,0.35)";
+      ctx.fillRect(n.x - 1.5, n.y - 1.5, 3, 3);
+    }
+    if (!reduceMotion) requestAnimationFrame(draw);
   }
-
-  let t;
-  addEventListener("resize", () => { clearTimeout(t); t = setTimeout(draw, 150); });
   draw();
 })();
 
 // ===== Everything below is for the home page only =====
 if (document.getElementById("home")) {
-  // Active nav link
+  // Typed roles
+  const roles = ["EEE student @ University of Dhaka", "aspiring software developer", "game dev with Godot", "tutor & note-taker", "learning in public"];
+  const typed = document.getElementById("typed");
+  if (reduceMotion) typed.textContent = roles[0];
+  else {
+    let r = 0, c = 0, deleting = false;
+    (function tick() {
+      const word = roles[r];
+      typed.textContent = word.slice(0, c);
+      if (!deleting && c === word.length) { deleting = true; return setTimeout(tick, 1600); }
+      if (deleting && c === 0) { deleting = false; r = (r + 1) % roles.length; }
+      c += deleting ? -1 : 1;
+      setTimeout(tick, deleting ? 35 : 70);
+    })();
+  }
+
+  // Scroll reveal + active nav link
   const io = new IntersectionObserver(entries => {
     entries.forEach(e => {
       if (e.isIntersecting) {
+        e.target.classList.add("visible");
         document.querySelectorAll(".nav__links a").forEach(a =>
           a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id));
       }
     });
   }, { threshold: 0.15 });
-  document.querySelectorAll(".section").forEach(el => io.observe(el));
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+  // Card tilt on hover
+  if (!reduceMotion) {
+    document.querySelectorAll(".tilt").forEach(card => {
+      card.addEventListener("mousemove", e => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `perspective(700px) rotateX(${-y * 6}deg) rotateY(${x * 6}deg) translateY(-4px)`;
+      });
+      card.addEventListener("mouseleave", () => (card.style.transform = ""));
+    });
+  }
 
   // Posts list
   let posts = [];
@@ -81,7 +116,7 @@ if (document.getElementById("home")) {
     .then(r => r.json())
     .then(list => {
       posts = list.sort((a, b) => b.date.localeCompare(a.date));
-      postsEl.innerHTML = posts.length ? "" : '<p class="muted">No notes yet</p>';
+      postsEl.innerHTML = posts.length ? "" : '<p class="muted">No posts yet. Soon.</p>';
       for (const p of posts) {
         const a = document.createElement("a");
         a.className = "post";
@@ -93,10 +128,9 @@ if (document.getElementById("home")) {
         postsEl.appendChild(a);
       }
     })
-    .catch(() => { postsEl.innerHTML = '<p class="muted">Couldn\'t load notes. Opening the file directly? Run serve.ps1 instead.</p>'; });
+    .catch(() => { postsEl.innerHTML = '<p class="muted">Couldn\'t load posts. (Opening the file directly? Run serve.ps1 instead.)</p>'; });
 
   // ===== Interactive terminal =====
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const out = document.getElementById("termOut");
   const form = document.getElementById("termForm");
   const input = document.getElementById("termIn");
@@ -134,7 +168,7 @@ if (document.getElementById("home")) {
     contact: () => { go("connect"); return "email: anikdas.eee59@gmail.com\ngithub: github.com/aniqix"; },
     github: () => { window.open("https://github.com/aniqix", "_blank", "noopener"); return "opening github.com/aniqix …"; },
     date: () => new Date().toString(),
-    sudo: () => "nice try. permission denied",
+    sudo: () => "nice try. permission denied 😄",
     clear: () => { out.innerHTML = ""; return null; },
   };
 
@@ -157,6 +191,6 @@ if (document.getElementById("home")) {
   document.getElementById("terminal").addEventListener("click", () => input.focus({ preventScroll: true }));
 
   // Boot sequence
-  const boot = ["booting anik.os v1.0 …", "loading modules: eee, code, games, notes … ok", 'type "help" to see what you can do'];
-  boot.forEach((l, i) => setTimeout(() => print(l), reduceMotion ? 0 : 300 * (i + 1)));
+  const boot = ["booting anik.os v1.0 …", "loading modules: eee, code, games, notes ✓", 'welcome! type "help" to see what you can do.'];
+  boot.forEach((l, i) => setTimeout(() => print(l), reduceMotion ? 0 : 400 * (i + 1)));
 }
