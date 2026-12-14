@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anik Das — EEE student, learning in public</title>
+  <meta name="description" content="Anik Das: Electrical and Electronic Engineering student at the University of Dhaka. Projects, notes and the learning journey.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="bg" aria-hidden="true"></canvas>
+
+  <header class="nav">
+    <a href="#home" class="nav__logo">anik<span class="accent">@</span>portfolio<span class="caret">_</span></a>
+    <button class="nav__toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav class="nav__links">
+      <a href="#about">./about</a>
+      <a href="#work">./work</a>
+      <a href="#explore">./explore</a>
+      <a href="#journey">./journey</a>
+      <a href="#connect">./connect</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section id="home" class="hero">
+      <div class="hero__text">
+        <p class="prompt"><span class="accent">~</span> $ whoami</p>
+        <h1 class="hero__name glitch" data-text="Anik Das">Anik Das</h1>
+        <p class="hero__role"><span id="typed"></span><span class="cursor">▋</span></p>
+        <!-- TODO: replace with your own one-liner when you have it -->
+        <p class="hero__tagline">Studying electrical engineering, building software on the side, and writing down everything I learn along the way.</p>
+        <div class="hero__cta">
+          <a href="#work" class="btn btn--primary">view work</a>
+          <a href="#explore" class="btn">read notes</a>
+        </div>
+      </div>
+      <div class="hero__terminal terminal" id="terminal">
+        <div class="terminal__bar"><span></span><span></span><span></span><em>interactive shell — try “help”</em></div>
+        <div class="terminal__body" id="termOut"></div>
+        <form class="terminal__input" id="termForm" autocomplete="off">
+          <label for="termIn" class="accent">guest@anik:~$</label>
+          <input id="termIn" type="text" spellcheck="false" aria-label="Terminal command">
+        </form>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section reveal">
+      <h2 class="section__title"><span class="accent">01.</span> about</h2>
+      <div class="about">
+        <div class="about__photo">
+          <!-- Replace assets/avatar.svg with your photo, e.g. assets/photo.jpg -->
+          <img src="assets/avatar.svg" alt="Photo of Anik Das" width="280" height="280">
+        </div>
+        <div class="about__text">
+          <p class="lead">Hi, I'm Anik. I study Electrical and Electronic Engineering at the University of Dhaka, and I'm working my way into software development, one project at a time.</p>
+          <details class="story">
+            <summary>cat full_story.md</summary>
+            <!-- DRAFT: rewrite this in your own words -->
+            <p>I've always liked understanding how things work, which is what pulled me toward EEE. Along the way I found that I enjoy building things on a screen just as much as on a circuit board.</p>
+            <p>My first real taste of that was <strong>Srabon Syndicate</strong>, a 2D platformer my team of five built in Godot for our CSE lab. I drew the characters, animated them frame by frame and wrote the GDScript that made them move. Seeing something I drew actually run and jump was the moment I knew I wanted to do more of this.</p>
+            <p>Outside class I've been a home tutor for over a year, teaching Physics, Chemistry and Mathematics. Teaching taught me that the best way to really learn something is to explain it simply, and that's what this site is for: I write notes on what I'm learning, in public, so they might help someone else too.</p>
+            <p>Right now I'm looking for an internship focused on software development.</p>
+          </details>
+          <h3 class="sub">skills.json</h3>
+          <pre class="code"><code>{
+  <span class="k">"programming"</span>: [<span class="s">"C"</span>, <span class="s">"Python"</span>, <span class="s">"HTML"</span>, <span class="s">"GDScript"</span>],
+  <span class="k">"tools"</span>:       [<span class="s">"Git"</span>, <span class="s">"Godot"</span>, <span class="s">"LaTeX (learning)"</span>],
+  <span class="k">"eee"</span>:         [<span class="s">"PSpice"</span>],
+  <span class="k">"design"</span>:      [<span class="s">"Canva"</span>, <span class="s">"Photoshop"</span>],
+  <span class="k">"languages"</span>:   [<span class="s">"Bengali"</span>, <span class="s">"English"</span>]
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section id="work" class="section reveal">
+      <h2 class="section__title"><span class="accent">02.</span> work</h2>
+      <div class="cards">
+        <article class="card tilt">
+          <div class="card__head"><span class="card__icon">▶</span><span class="card__tag">group project · team of 5</span></div>
+          <h3>Srabon Syndicate</h3>
+          <p>A 2D platformer where you race to catch a late university bus, across 3 playable levels. Built for the CSE lab.</p>
+          <ul class="card__list">
+            <li>Designed the characters, art and game screens</li>
+            <li>Frame-by-frame running and jumping animations</li>
+            <li>GDScript for game logic, animation timing and delays</li>
+            <li>Git for version control across a 5-person team</li>
+          </ul>
+          <div class="chips"><span>Godot</span><span>GDScript</span><span>Git</span></div>
+        </article>
+        <article class="card tilt">
+          <div class="card__head"><span class="card__icon">◷</span><span class="card__tag">personal project</span></div>
+          <h3>Pomodoro Timer</h3>
+          <p>A web-based focus timer with three presets: Pomodoro, short break and long break.</p>
+          <div class="chips"><span>HTML</span><span>JavaScript</span></div>
+          <!-- Add a link when it's on GitHub: <a class="card__link" href="https://github.com/aniqix/REPO">source →</a> -->
+        </article>
+        <article class="card tilt">
+          <div class="card__head"><span class="card__icon">∑</span><span class="card__tag">jul 2025 — present</span></div>
+          <h3>Home Tutor</h3>
+          <p>Teaching Physics, Chemistry and Mathematics (general and higher) to three SSC-level students, helping them raise their marks.</p>
+          <div class="chips"><span>Teaching</span><span>Physics</span><span>Math</span></div>
+        </article>
+        <article class="card card--ghost">
+          <div class="card__head"><span class="card__icon">+</span><span class="card__tag">loading…</span></div>
+          <h3>Next project</h3>
+          <p>Something new is on the way. Follow along on <a href="https://github.com/aniqix" target="_blank" rel="noopener">GitHub</a>.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- EXPLORE -->
+    <section id="explore" class="section reveal">
+      <h2 class="section__title"><span class="accent">03.</span> explore</h2>
+      <p class="muted">Notes, tutorials and whatever I'm learning right now.</p>
+      <div class="posts" id="posts"><p class="muted">ls ./posts …</p></div>
+    </section>
+
+    <!-- JOURNEY -->
+    <section id="journey" class="section reveal">
+      <h2 class="section__title"><span class="accent">04.</span> journey</h2>
+      <ol class="timeline">
+        <li><time>2022</time><h3>SSC — GPA 5.00 / 5.00</h3><p>Ideal School and College, Dhaka</p></li>
+        <li><time>2024</time><h3>HSC — GPA 5.00 / 5.00</h3><p>Sabujbagh Government College, Dhaka</p></li>
+        <li><time>Jul 2025</time><h3>Started B.Sc. in EEE</h3><p>University of Dhaka, 59th batch</p></li>
+        <li><time>Jul 2025</time><h3>Started home tutoring</h3><p>Physics, Chemistry and Mathematics for SSC students</p></li>
+        <li><time>2025</time><h3>CGPA 3.75 after first semester</h3><p>University of Dhaka</p></li>
+        <li><time>2026</time><h3>Shipped Srabon Syndicate</h3><p>First game, built with a team of five in Godot</p></li>
+        <li class="now"><time>now</time><h3>Learning in public</h3><p>Building this site and looking for a software internship</p></li>
+      </ol>
+    </section>
+
+    <!-- CONNECT -->
+    <section id="connect" class="section reveal connect">
+      <h2 class="section__title"><span class="accent">05.</span> connect</h2>
+      <p class="lead">Want to talk about a project, an internship, or something you're learning too? Say hi.</p>
+      <div class="connect__links">
+        <a class="btn btn--primary" href="mailto:anikdas.eee59@gmail.com">✉ anikdas.eee59@gmail.com</a>
+        <a class="btn" href="https://github.com/aniqix" target="_blank" rel="noopener">⌥ github.com/aniqix</a>
+        <!-- <a class="btn" href="https://www.linkedin.com/in/YOUR-NAME" target="_blank" rel="noopener">in LinkedIn</a> -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p><span class="accent">$</span> echo "built by Anik Das with plain HTML, CSS and JS" · <span id="year"></span></p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

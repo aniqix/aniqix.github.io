@@ -1,0 +1,4 @@
+# Private / planning files: keep these off the public site
+*.pdf
+Claude_*.json
+.claude/

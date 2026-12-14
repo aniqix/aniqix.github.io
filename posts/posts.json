@@ -1,0 +1,9 @@
+[
+  {
+    "slug": "how-this-site-works",
+    "title": "How this site works (and how I add posts)",
+    "date": "2026-12-15",
+    "summary": "A plain HTML/CSS/JS portfolio on GitHub Pages, where every note is just a Markdown file.",
+    "tags": ["web", "github-pages", "markdown"]
+  }
+]
