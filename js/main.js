@@ -161,7 +161,7 @@ if (document.getElementById("home")) {
     whoami: () => "Anik Das: EEE student at the University of Dhaka (59th batch), Dhaka, Bangladesh.",
     about: () => { go("about"); return "I study EEE, build games and web tools, teach, and write down what I learn."; },
     skills: () => "C · Python · HTML · GDScript · Git · Godot · PSpice · LaTeX (learning) · Canva · Photoshop",
-    projects: () => { go("work"); return "• Srabon Syndicate: 2D platformer in Godot (team of 5)\n• Pomodoro Timer: web focus timer"; },
+    projects: () => { go("work"); return "• Lal Bus: DU student bus finder (live)\n• Setly: workout tracker app\n• Srabon Syndicate: 2D platformer in Godot (team of 5)\n• EEE 59 Routine: class routine (live)\n• Budget Planner: monthly budget tool (live)\n• Pomodoro Timer: web focus timer"; },
     journey: () => { go("journey"); return "SSC 5.00 (2022) → HSC 5.00 (2024) → EEE @ DU (2025) → learning in public (now)"; },
     posts: () => { go("explore"); return posts.length ? posts.map(p => `${p.date}  ${p.title}`).join("\n") : "no posts loaded"; },
     ls: () => commands.posts(),

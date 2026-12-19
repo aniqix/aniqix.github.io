@@ -163,6 +163,7 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 5vw; }
 .card__list { margin: 12px 0 0 18px; color: var(--muted); font-size: 14.5px; }
 .card__list li::marker { color: var(--accent); }
 .card--ghost { border-style: dashed; background: transparent; }
+.card__links { display: flex; gap: 18px; margin-top: 16px; font-family: var(--mono); font-size: 14px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .chips span { font-family: var(--mono); font-size: 12px; padding: 3px 10px; border-radius: 999px; background: var(--accent-dim); color: var(--accent); }
 

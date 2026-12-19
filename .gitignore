@@ -2,3 +2,4 @@
 *.pdf
 Claude_*.json
 .claude/
+skills-lock.json
